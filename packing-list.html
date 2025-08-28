@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packing List - PT Golden Port Indonesia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo PT Golden Port Indonesia">
+      <h1>PT Golden Port Indonesia</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="services.html">Layanan</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h2>Packing List</h2>
+    <p>Detail barang yang dikemas untuk pengiriman.</p>
+  </section>
+
+  <!-- Packing Table -->
+  <section class="invoice-section">
+    <div class="invoice-header">
+      <h3>Packing List #001</h3>
+      <p><strong>Tanggal:</strong> ....... / ....... / <span id="year"></span></p>
+    </div>
+
+    <div class="invoice-details">
+      <h4>Informasi Pengiriman</h4>
+      <p><strong>Pengirim:</strong> PT Golden Port Indonesia</p>
+      <p><strong>Tujuan:</strong> Jl. Merdeka No.123, Jakarta</p>
+      <p><strong>Kontak:</strong> info@goldenport.co.id</p>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Deskripsi Barang</th>
+          <th>Jumlah</th>
+          <th>Berat (kg)</th>
+          <th>Kemasan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Barang A</td>
+          <td>100</td>
+          <td>500</td>
+          <td>Kardus</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Barang B</td>
+          <td>50</td>
+          <td>250</td>
+          <td>Pallet</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Signature -->
+    <section class="signature-section">
+      <div class="signature-boxes">
+        <div class="signature">
+          <p>Tempat, Tanggal: ....... / ....... / <span id="year2"></span></p>
+          <p>Pengirim</p>
+          <p>PT Golden Port Indonesia</p>
+          <br><br>
+          <p>______________________</p>
+        </div>
+        <div class="signature">
+          <p>Tujuan</p>
+          <br><br>
+          <p>______________________</p>
+        </div>
+      </div>
+    </section>
+
+    <button class="btn" onclick="window.print()">Print / Download</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 PT Golden Port Indonesia. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Otomatis tahun sekarang
+    const year = new Date().getFullYear();
+    document.getElementById('year').textContent = year;
+    document.getElementById('year2').textContent = year;
+  </script>
+</body>
+</html>

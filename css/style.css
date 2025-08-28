@@ -1,0 +1,613 @@
+/* =========================
+   PT Golden Port Indonesia - Global Styles (Extended)
+   Palette: Gold (#d4af37), Silver (#c0c0c0), Black (#0b0b0b / #111)
+   Font: Poppins
+   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+  --gold: #d4af37;
+  --gold-600: #b9912c;
+  --silver: #c0c0c0;
+  --silver-700: #9a9a9a;
+  --black: #0b0b0b;
+  --black-2: #111111;
+  --ink: #f5f5f5;
+  --muted: #e6e6e6;
+  --glass: rgba(0,0,0,.7);
+  --glass-soft: rgba(0,0,0,.55);
+  --shadow: 0 10px 30px rgba(0,0,0,.5);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --space: clamp(14px, 1.8vw, 22px);
+}
+
+/* ========== Reset & Base ========== */
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+  background: url("../images/background_elegant.jpg") no-repeat center center fixed, var(--black);
+  background-size: cover;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== Header / Navbar (kompatibel dgn struktur lama & baru) ========== */
+header, .navbar{
+  background: linear-gradient(90deg, #000, #1a1a1a);
+  color: var(--gold);
+  padding: 14px clamp(16px, 6vw, 80px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.navbar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px;
+  box-shadow: var(--shadow);
+}
+
+.logo img{ height: 52px; display:block; }
+
+.navbar nav ul{
+  list-style:none; margin:0; padding:0;
+  display:flex; gap: clamp(12px, 2.2vw, 28px);
+}
+
+.navbar nav ul li a,
+nav a{
+  color:#ececec; text-decoration:none; font-weight:500;
+  letter-spacing:.2px; position:relative; padding:6px 2px;
+  transition: color .25s ease;
+}
+.navbar nav ul li a:hover,
+nav a:hover{ color: var(--gold); }
+.navbar nav ul li a.active{ color: var(--gold); }
+
+/* ========== Hero (halaman lama) ========== */
+.hero{
+  text-align:center;
+  padding: clamp(70px, 10vw, 140px) 16px;
+  background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.85));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.hero h1{
+  font-size: clamp(32px, 5vw, 56px);
+  color: var(--ink);
+  margin:0 0 10px;
+}
+.hero .gold{ color: var(--gold); }
+.hero p{
+  max-width: 900px; margin: 0 auto 18px; color:#efefef;
+  font-size: clamp(15px, 1.6vw, 18px);
+}
+
+/* ========== CTA / Buttons ========== */
+.btn, button, input[type="submit"]{
+  background: var(--gold);
+  color: #000;
+  padding: 11px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .15s ease, background .25s ease, box-shadow .25s ease;
+  box-shadow: 0 6px 16px rgba(212,175,55,.35);
+  display:inline-block; text-decoration:none;
+}
+.btn:hover, button:hover, input[type="submit"]:hover{
+  background: var(--gold-600);
+  transform: translateY(-1px);
+}
+.btn.secondary{
+  background: transparent; color: var(--ink);
+  border:1px solid var(--silver);
+}
+.btn.secondary:hover{
+  background: rgba(255,255,255,.06);
+}
+
+/* ========== Sections / Containers ========== */
+.container, .page-content, .services, .invoice, .contract, .dashboard{
+  width:min(1200px, 92%);
+  margin: clamp(16px, 3.2vw, 28px) auto;
+  padding: clamp(16px, 2.6vw, 28px);
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+.page-content h1, .services h2, .contract h2, .invoice h2, .dashboard h1{
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+.page-content p, .page-content ul{ color:#f0f0f0; }
+
+/* ========== Services Cards (lama) ========== */
+.service-cards{
+  display:grid; gap: clamp(14px, 2vw, 22px);
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  margin-top: 18px;
+}
+.card{
+  background: var(--glass-soft);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  padding: clamp(14px, 2.2vw, 20px);
+  text-align:center;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0,0,0,.6);
+  border-color: rgba(255,255,255,.16);
+}
+.card .icon{ font-size: 28px; margin-bottom: 8px; }
+.card h3{ margin:6px 0 6px; color: var(--ink); }
+.card a{ color: var(--gold); text-decoration:none; font-weight:600; }
+
+/* ========== Tables (Invoice/Contract/Dashboard) ========== */
+.table, table{
+  width:100%; border-collapse: collapse; margin-top: 16px;
+  font-size: clamp(13px, 1.4vw, 15px);
+}
+.table th, .table td,
+table th, table td{
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.table th, table th{
+  background: #111; color: var(--gold);
+  text-align:left; border-top-left-radius: 6px; border-top-right-radius: 6px;
+}
+.table tfoot th, table tfoot th{
+  background: #0f0f0f; color: var(--ink);
+}
+.table tr:hover td, table tr:hover td{
+  background: rgba(255,255,255,.03);
+}
+
+/* Badge kecil */
+.badge{
+  display:inline-block;
+  padding:4px 10px; border-radius: 20px;
+  font-size: 12px; font-weight:600; letter-spacing:.2px;
+  border:1px solid rgba(255,255,255,.16);
+}
+.badge.gold{ color:#000; background: var(--gold); border-color: var(--gold-600); }
+.badge.silver{ color:#111; background: var(--silver); border-color: var(--silver-700); }
+.badge.dark{ color:#fff; background:#1a1a1a; }
+
+/* ========== Forms (Contact, Invoice, Contract) ========== */
+form{ display:grid; gap: 14px; }
+label{ font-weight:600; color: var(--silver); }
+input[type="text"], input[type="email"], input[type="date"], input[type="number"],
+select, textarea{
+  width:100%; padding:12px 12px; border-radius: 10px;
+  background: #0f0f0f; color:#f4f4f4;
+  border:1px solid rgba(255,255,255,.14);
+  outline:none; transition: border-color .2s ease, box-shadow .2s ease;
+}
+input:focus, select:focus, textarea:focus{
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,175,55,.18);
+}
+.inline{
+  display:grid; gap:12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+}
+
+/* ========== Invoice (printable) ========== */
+.invoice-header{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:18px;
+  border-bottom:1px dashed rgba(255,255,255,.18); padding-bottom:12px;
+}
+.invoice-meta{ color:#eaeaea; }
+.invoice .totals{
+  margin-top:14px; display:grid; gap:8px; justify-content:end;
+}
+.invoice .actions{
+  display:flex; gap:10px; justify-content:flex-end; margin-top:14px;
+}
+
+/* ========== Contract ========== */
+.contract ul{ margin:8px 0 0 18px; }
+.contract li{ margin-bottom:6px; }
+
+/* ========== Dashboard quick links ========== */
+.dashboard .links{
+  display:grid; gap:14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  margin-top: 8px;
+}
+.tile{
+  background: var(--glass-soft); border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius); padding:18px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  text-decoration:none; color: var(--ink);
+}
+.tile:hover{
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 14px 28px rgba(0,0,0,.55);
+}
+.tile .title{ font-weight:700; color: var(--gold); }
+
+/* ========== Footer ========== */
+footer{
+  text-align:center; color:var(--silver);
+  background: #0e0e0e;
+  padding: 16px clamp(16px, 6vw, 80px);
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* ========== Utilities ========== */
+.center{ text-align:center; }
+.right{ text-align:right; }
+.mt-0{ margin-top:0!important; } .mt-1{ margin-top:6px!important; } .mt-2{ margin-top:12px!important; } .mt-3{ margin-top:18px!important; } .mt-4{ margin-top:24px!important; }
+.mb-0{ margin-bottom:0!important; } .mb-1{ margin-bottom:6px!important; } .mb-2{ margin-bottom:12px!important; } .mb-3{ margin-bottom:18px!important; } .mb-4{ margin-bottom:24px!important; }
+
+/* ========== Responsive ========== */
+@media (max-width: 900px){
+  .navbar{ padding: 12px 18px; }
+  .navbar nav ul{ gap: 14px; flex-wrap: wrap; }
+  .invoice-header{ flex-direction: column; gap:8px; }
+}
+@media (max-width: 640px){
+  .container, .page-content, .services, .invoice, .contract, .dashboard{
+    width: 94%; padding: 14px;
+  }
+  .logo img{ height: 44px; }
+  .hero{ padding: 64px 12px; }
+  .navbar nav ul{ justify-content:center; }
+}
+
+/* ========== Print Styles (Invoice/Contract) ========== */
+@media print{
+  body{
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color: #000;
+  }
+  header, .navbar, nav, footer, .btn, button, .actions{ display:none !important; }
+  .invoice, .contract, .page-content{
+    width:100% !important; margin:0 !important; padding:0 !important;
+    background:#fff !important; color:#000 !important; box-shadow:none !important; border:none !important;
+  }
+  .invoice h2, .contract h2{ color:#000 !important; }
+  table, th, td{
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  th{ background: #eaeaea !important; color:#000 !important; }
+  .page-break{ page-break-after: always; }
+}
+/* --- Tombol Print / Download --- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #003366; /* warna utama (bisa samain dengan header) */
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  background-color: #005599; /* warna hover */
+}
+
+/* --- Bagian Tanda Tangan --- */
+.signature-section {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.signature-section p {
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.signature-boxes {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.signature {
+  width: 40%;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+}
+
+.signature p {
+  margin: 10px 0;
+}
+/* --- Print Styles --- */
+@media print {
+  header, nav, footer, .btn {
+    display: none !important; /* Sembunyikan header, menu, tombol, footer */
+  }
+
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+  }
+
+  /* Nama PT muncul otomatis di atas saat print */
+  body::before {
+    content: "PT Golden Port Indonesia";
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  /* Table lebih rapi saat print */
+  .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    border: 1px solid #000;
+    padding: 6px;
+    text-align: center;
+  }
+
+  /* Bagian tanda tangan biar ada jarak cukup */
+  .signature-section {
+    margin-top: 80px;
+  }
+
+  .signature {
+    font-size: 14px;
+  }
+}
+/* ===== Service Page ===== */
+.page-header {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 800px;
+}
+
+.page-header h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Service Cards Grid */
+.service-section {
+  padding: 40px 20px;
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-cards .card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-cards .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.service-cards h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.service-cards p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+/* ===== Responsive Tweak ===== */
+@media screen and (max-width: 600px) {
+  .service-section {
+    padding: 20px 10px;
+  }
+
+  .service-cards {
+    grid-template-columns: 1fr; /* 1 kolom */
+    gap: 15px;
+  }
+
+  .service-cards .card {
+    padding: 20px;
+  }
+
+  .service-cards h3 {
+    font-size: 1.1rem;
+  }
+
+  .service-cards p {
+    font-size: 0.9rem;
+  }
+}
+/* ===== Tablet Tweak (600px - 900px) ===== */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .service-section {
+    padding: 30px 20px;
+  }
+
+  .service-cards {
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 20px;
+  }
+
+  .service-cards .card {
+    padding: 22px;
+  }
+
+  .service-cards h3 {
+    font-size: 1.2rem;
+  }
+
+  .service-cards p {
+    font-size: 0.95rem;
+  }
+}
+/* ===== Service Page ===== */
+.page-header {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 800px;
+}
+
+.page-header h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Service Cards Grid */
+.service-section {
+  padding: 40px 20px;
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-cards .card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-cards .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.service-cards h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.service-cards p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* ===== Responsive HP (<600px) ===== */
+@media screen and (max-width: 600px) {
+  .service-section {
+    padding: 20px 10px;
+  }
+
+  .service-cards {
+    grid-template-columns: 1fr; /* 1 kolom */
+    gap: 15px;
+  }
+
+  .service-cards .card {
+    padding: 20px;
+  }
+
+  .service-cards h3 {
+    font-size: 1.1rem;
+  }
+
+  .service-cards p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== Tablet (601px - 900px) ===== */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .service-section {
+    padding: 30px 20px;
+  }
+
+  .service-cards {
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 20px;
+  }
+
+  .service-cards .card {
+    padding: 22px;
+  }
+
+  .service-cards h3 {
+    font-size: 1.2rem;
+  }
+
+  .service-cards p {
+    font-size: 0.95rem;
+  }
+}
+/* =========================
+   Fix: teks terlihat di kotak putih
+   ========================= */
+
+/* Card di service / dashboard */
+.service-cards .card,
+.dashboard .tile {
+  color: #111111; /* teks gelap agar terlihat jelas di background putih */
+}
+
+/* Judul di dalam card */
+.service-cards .card h2,
+.service-cards .card h3,
+.dashboard .tile .title {
+  color: #000000; /* pastikan judul jelas */
+}
+
+/* Paragraf / deskripsi di dalam card */
+.service-cards .card p,
+.dashboard .tile p {
+  color: #333333; /* teks deskripsi cukup gelap */
+}
+
+/* Tabel dan form */
+table, th, td,
+form.contract-form input,
+form.contract-form textarea,
+form.contract-form select {
+  color: #000000; /* teks tabel / form hitam supaya terlihat */
+}

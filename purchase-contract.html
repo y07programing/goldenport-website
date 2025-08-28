@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Contract - PT Golden Port Indonesia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS khusus untuk print */
+    @media print {
+      header, footer, nav, .form-buttons {
+        display: none !important;
+      }
+      body {
+        font-family: "Times New Roman", serif;
+        font-size: 14px;
+        color: #000;
+        margin: 20px;
+      }
+      .page-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .contract-form {
+        width: 100%;
+        border: none;
+        box-shadow: none;
+      }
+      .contract-form label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+      }
+      .contract-form input,
+      .contract-form textarea {
+        border: none;
+        border-bottom: 1px solid #000;
+        width: 100%;
+        padding: 4px;
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+      .contract-form textarea {
+        min-height: 100px;
+      }
+      .signature-section {
+        margin-top: 50px;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 50px;
+      }
+      .signature-box {
+        width: 40%;
+        text-align: center;
+      }
+      .signature-line {
+        margin-top: 70px;
+        border-top: 1px solid #000;
+        width: 100%;
+      }
+      .signature-date {
+        text-align: right;
+        margin-right: 50px;
+        margin-top: 40px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo Golden Port Indonesia">
+      <h1>PT Golden Port Indonesia</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="services.html">Layanan</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Purchase Contract Form -->
+  <section class="page-header">
+    <h2>Purchase Contract</h2>
+    <p>Formulir kontrak pembelian antara <strong>PT Golden Port Indonesia (Pembeli)</strong> dan <strong>Supplier (Penjual)</strong>.</p>
+  </section>
+
+  <section class="form-section">
+    <form action="#" method="post" class="contract-form">
+
+      <label for="buyer">Nama Pembeli</label>
+      <input type="text" id="buyer" name="buyer" value="PT Golden Port Indonesia" readonly>
+
+      <label for="supplier">Nama Supplier (Penjual)</label>
+      <input type="text" id="supplier" name="supplier" required>
+
+      <label for="product">Produk</label>
+      <input type="text" id="product" name="product" required>
+
+      <label for="quantity">Jumlah</label>
+      <input type="number" id="quantity" name="quantity" required>
+
+      <label for="price">Harga per Unit (USD)</label>
+      <input type="number" id="price" name="price" required>
+
+      <label for="delivery">Tanggal Pengiriman</label>
+      <input type="date" id="delivery" name="delivery" required>
+
+      <label for="terms">Syarat & Ketentuan</label>
+      <textarea id="terms" name="terms" rows="4" required></textarea>
+
+      <!-- Tombol aksi -->
+      <div class="form-buttons">
+        <button type="submit" class="btn">Buat Kontrak</button>
+        <button type="button" class="btn" onclick="window.print()">Print Kontrak</button>
+      </div>
+    </form>
+
+    <!-- Tempat & tanggal -->
+    <div class="signature-date">
+      <p>.................., ........ ........ <span id="year"></span></p>
+    </div>
+
+    <!-- Kolom tanda tangan -->
+    <div class="signature-section">
+      <div class="signature-box">
+        <p><strong>Pembeli</strong></p>
+        <div class="signature-line"></div>
+        <p>PT Golden Port Indonesia</p>
+      </div>
+      <div class="signature-box">
+        <p><strong>Penjual</strong></p>
+        <div class="signature-line"></div>
+        <p>Supplier</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 PT Golden Port Indonesia. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Isi tahun otomatis sesuai kalender saat ini
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
